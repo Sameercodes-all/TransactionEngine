@@ -17,7 +17,7 @@ A Go-based backend service that processes card transactions and maintains card b
 - Go 1.18+ installed.
 
 ### Installation
-1. Clone the repository (or extract the files).
+1. Clone the repository.
 2. Initialize the project and fetch dependencies:
    ```bash
    go mod tidy
@@ -52,32 +52,17 @@ curl -X POST http://localhost:8080/api/transaction \
 }
 ```
 
-### 2. Process Transaction (Withdraw)
-**Request:**
-```bash
-curl -X POST http://localhost:8080/api/transaction \
--H "Content-Type: application/json" \
--d '{
-  "cardNumber": "4123456789012345",
-  "pin": "1234",
-  "type": "withdraw",
-  "amount": 100
-}'
-```
-
-### 3. Get Balance
+### 2. Get Balance
 **Request:**
 ```bash
 curl -X GET http://localhost:8080/api/card/balance/4123456789012345
 ```
 
-### 4. Get Transaction History
+### 3. Get Transaction History
 **Request:**
 ```bash
 curl -X GET http://localhost:8080/api/card/transactions/4123456789012345
 ```
 
-## Security Design
-- **PIN Hashing**: Uses `crypto/sha256` to hash PINs before storage and comparison.
-- **Balance Integrity**: Uses `sync.RWMutex` to ensure thread-safe access to the in-memory database.
-- **Validation**: Strict validation for transaction types, amounts, card status, and PIN.
+## Postman Collection
+A sample Postman collection is provided in `postman_collection.json`. Import it into Postman to test the APIs easily.
